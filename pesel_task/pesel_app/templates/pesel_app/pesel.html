@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  
+  <h1>Walidator PESEL</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Sprawdź PESEL</button>
+  </form>
+
+  {% if result %}
+  <h2>Wynik</h2>
+  <p><strong>PESEL:</strong> {{ result.pesel }}</p>
+  <p><strong>Status:</strong> {{ result.message }}</p>
+  {% if result.ok %}
+  <p><strong>Data urodzenia:</strong> {{ result.birthdate }}</p>
+  <p><strong>Płeć:</strong> {{ result.gender }}</p>
+  {% endif %}
+  {% endif %}
+
+</body>
+
+</html>
